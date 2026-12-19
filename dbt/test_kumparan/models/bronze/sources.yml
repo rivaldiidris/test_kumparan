@@ -1,0 +1,20 @@
+version: 2
+
+# All raw sources (across every source system) live in this single file.
+# `database` and the raw `schema` come from .env so nothing is hardcoded.
+#
+# Example — uncomment and adjust once you have a raw table to stage:
+#
+# sources:
+#   - name: kumparan
+#     database: "{{ env_var('PGDB') }}"
+#     schema: "{{ env_var('PGSCHEMA') }}"   # kumparan_raw
+#     tables:
+#       - name: articles
+#         description: "Raw articles landed from the Kumparan source"
+#         columns:
+#           - name: id
+#             description: "Primary key"
+#             data_tests:
+#               - unique
+#               - not_null

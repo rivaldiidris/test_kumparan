@@ -1,0 +1,18 @@
+# All connection values come from .env via env_var() — nothing hardcoded.
+# dbt reads env_var() from the process environment, so the .env must be
+# loaded into your shell (or the container) before running dbt.
+#
+# .env keys used:
+#   PGHOST  PGPORT  PGUSERNAME  PGPASSWORD  PGDB  PGSCHEMA
+test_kumparan:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('PGHOST') }}"
+      port: "{{ env_var('PGPORT') | as_number }}"
+      user: "{{ env_var('PGUSERNAME') }}"
+      password: "{{ env_var('PGPASSWORD') }}"
+      dbname: "{{ env_var('PGDB') }}"
+      schema: "{{ env_var('PGSCHEMA') }}"
+      threads: 4

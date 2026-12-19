@@ -1,0 +1,8 @@
+packages:
+  - name: dbt_utils
+    package: dbt-labs/dbt_utils
+    version: 1.4.2
+  - name: codegen
+    package: dbt-labs/codegen
+    version: 0.12.1
+sha1_hash: d2130a35d7afa3e6e77fe32112e1b9a4debc64a7

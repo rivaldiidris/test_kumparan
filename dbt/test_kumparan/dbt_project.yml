@@ -1,0 +1,37 @@
+name: 'test_kumparan'
+version: '1.0.0'
+config-version: 2
+
+# Points at the profile defined in profiles.yml (same folder).
+profile: 'test_kumparan'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  test_kumparan:
+    # Push model/column descriptions down to Postgres COMMENTs
+    # (so a catalog like OpenMetadata can read them later).
+    +persist_docs:
+      relation: true
+      columns: true
+    bronze:
+      +materialized: view
+      +schema: "{{ env_var('PGSCHEMA') }}"          # kumparan_raw
+    intermediate:
+      +schema: "{{ env_var('PGSCHEMA_SILVER') }}"   # kumparan_dwh (working zone for silver)
+      # individual models set materialized: ephemeral or table
+    silver:
+      +materialized: table
+      +schema: "{{ env_var('PGSCHEMA_SILVER') }}"   # kumparan_dwh
+    gold:
+      +materialized: table
+      +schema: "{{ env_var('PGSCHEMA_GOLD') }}"     # kumparan_analytics
