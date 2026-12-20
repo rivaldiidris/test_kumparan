@@ -14,6 +14,8 @@ models:
           - relationships:
               to: ref('dim_date')
               field: date_hour_key
+      - name: deleted_at
+        description: "Soft-delete time when is_hard_deleted=false; hard-delete detection time when true."
       - name: is_hard_deleted
         description: "true = hard deleted, false = active or soft deleted."
         tests: [not_null]
