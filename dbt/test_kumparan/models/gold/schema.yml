@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: agg_articles_daily
+    description: "Daily article metrics by publish date."
+    columns:
+      - name: date_day
+        description: "Publish date (Jakarta)."
+        tests: [unique, not_null]

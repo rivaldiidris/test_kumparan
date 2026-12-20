@@ -1,0 +1,3 @@
+dbt-postgres==1.11.0
+psycopg2-binary==2.9.13
+astronomer-cosmos>=1.8.0

@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: fact_articles
+    description: "Article fact, one row per id."
+    columns:
+      - name: id
+        description: "Article primary key."
+        tests: [unique, not_null]
+      - name: published_date_hour_key
+        description: "FK to dim_date (publish hour, Jakarta time)."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_date')
+              field: date_hour_key
+      - name: is_hard_deleted
+        description: "true = hard deleted, false = active or soft deleted."
+        tests: [not_null]
+
+  - name: dim_date
+    description: "Hourly date dimension, Asia/Jakarta."
+    columns:
+      - name: date_hour_key
+        description: "Date-hour key (YYYYMMDDHH)."
+        tests: [unique, not_null]

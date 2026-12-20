@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: kumparan_raw
+    schema: "{{ env_var('PGSCHEMA', 'kumparan_raw') }}"
+    tables:
+      - name: articles
+        description: "Landing table, upserted from source by id."
+
+  - name: kumparan_source
+    schema: "{{ env_var('PGSCHEMA_SOURCE', 'kumparan_source') }}"
+    tables:
+      - name: articles
+        description: "Operational source. Used for hard-delete reconciliation."
