@@ -1,4 +1,4 @@
-# Kumparan Data Engineer Assessment — Articles Pipeline
+# Kumparan Data Engineer Assessment
 
 An hourly ELT pipeline that moves `articles` data from an OLTP source into a
 medallion data warehouse (bronze / silver / gold) on PostgreSQL. Orchestrated
