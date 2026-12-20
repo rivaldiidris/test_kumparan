@@ -14,7 +14,7 @@ with Apache Airflow and dbt (via Astronomer Cosmos), running locally on Docker.
 
 | Layer | Tool |
 |---|---|
-| Orchestration | Apache Airflow 3.4.1 (CeleryExecutor) |
+| Orchestration | Apache Airflow |
 | dbt in Airflow | Astronomer Cosmos (one Airflow task per dbt model) |
 | Transformation | dbt (dbt-postgres) |
 | Ingestion | Python (psycopg2) |
