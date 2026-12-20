@@ -6,7 +6,8 @@
     on_schema_change='append_new_columns',
     post_hook="
       update {{ this }} f
-      set is_hard_deleted = true
+      set is_hard_deleted = true,
+          deleted_at = now()
       where f.is_hard_deleted = false
         and not exists (
           select 1
